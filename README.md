@@ -1,59 +1,87 @@
-# SocialAppRoute
+# SocialApp | Social Media Application
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.23.
+A responsive social media web application built with Angular and TypeScript, providing an interactive platform for users to connect, share posts, manage comments, and explore their followers.
 
-## Development server
+## Live Demo
 
-To start a local development server, run:
+https://socialapp-six-tau.vercel.app
 
-```bash
-ng serve
-```
+## Features
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Authentication
+- User Registration with form validation
+- User Login with form validation
+- Change Password
+- Logout
 
-## Code scaffolding
+### Timeline & Posts
+- Display posts in the timeline
+- Create new posts
+- Edit existing posts
+- Delete posts
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Comments
+- Add comments to posts
+- Edit existing comments
+- Delete comments
 
-```bash
-ng generate component component-name
-```
+### User Profile
+- Display user information
+- Upload and update profile picture
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Followers
+- Display followers list
+- Search followers by name
 
-```bash
-ng generate --help
-```
+## Technologies Used
 
-## Building
+- Angular 21
+- TypeScript
+- Tailwind CSS
+- Flowbite
+- Font Awesome
+- Angular Router
+- REST API Integration
 
-To build the project run:
+## Getting Started
 
-```bash
-ng build
-```
+### Prerequisites
+- Node.js
+- npm
+- Angular CLI
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### Installation
 
-## Running unit tests
+1. Clone the repository:
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+   ```bash
+   git clone https://github.com/FadiaSaied/socialApp.git
+   ```
 
-```bash
-ng test
-```
+2. Navigate to the project directory:
 
-## Running end-to-end tests
+   ```bash
+   cd socialApp
+   ```
 
-For end-to-end (e2e) testing, run:
+3. Install dependencies:
 
-```bash
-ng e2e
-```
+   ```bash
+   npm install
+   ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+4. Run the development server:
 
-## Additional Resources
+   ```bash
+   ng serve
+   ```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+5. Open your browser and navigate to:
+
+   ```text
+   http://localhost:4200
+   ```
+
+## Project Goal
+
+This project was developed as part of my Front-End Development learning journey to strengthen my skills in Angular, TypeScript, component-based architecture, routing, form validation, API integration, and CRUD operations while building a responsive and interactive social media application.
