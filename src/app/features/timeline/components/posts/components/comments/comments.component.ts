@@ -112,8 +112,6 @@ export class CommentsComponent implements OnInit {
   editImage(e: Event) {
     let input = e.target as HTMLInputElement;
     if (input.files) {
-      console.log(input.files[0]);
-
       this.editFileImg.set(input.files[0]);
 
       this.editImgSrc.set(URL.createObjectURL(input.files[0]));
