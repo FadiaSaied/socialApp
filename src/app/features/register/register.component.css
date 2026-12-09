@@ -1,0 +1,130 @@
+/* DatePicker Input */
+:host ::ng-deep .p-datepicker {
+  width: 100%;
+}
+
+:host ::ng-deep .p-datepicker-input {
+  width: 100%;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 2px solid rgb(142 145 98 / 40%) !important;
+  border-radius: 0 !important;
+  color: #3f4935 !important;
+  padding: 10px 0 !important;
+  font-size: 14px;
+  box-shadow: none !important;
+}
+
+:host ::ng-deep .p-datepicker-input:focus {
+  border-bottom-color: #6a795d !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+:host ::ng-deep .p-datepicker-input::placeholder {
+  color: #8e9162 !important;
+}
+
+/* Calendar Popup */
+:host ::ng-deep .p-datepicker-panel {
+  color-scheme: light !important;
+  background: #ffffff !important;
+  color: #3f4935 !important;
+  border: 1px solid #e5e5d5 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 30px rgb(63 73 53 / 12%) !important;
+  overflow: hidden;
+}
+
+/* Calendar Header */
+:host ::ng-deep .p-datepicker-header {
+  background: #ffffff !important;
+  color: #3f4935 !important;
+  border-bottom: 1px solid #f0efdf !important;
+  padding: 14px !important;
+}
+
+:host ::ng-deep .p-datepicker-title {
+  color: #3f4935 !important;
+}
+
+:host ::ng-deep .p-datepicker-title button {
+  color: #3f4935 !important;
+  font-weight: 600;
+}
+
+:host ::ng-deep .p-datepicker-title button:hover {
+  background: #f0f1e8 !important;
+}
+
+/* Navigation Buttons */
+:host ::ng-deep .p-datepicker-prev-button,
+:host ::ng-deep .p-datepicker-next-button {
+  color: #6a795d !important;
+  background: transparent !important;
+}
+
+:host ::ng-deep .p-datepicker-prev-button:hover,
+:host ::ng-deep .p-datepicker-next-button:hover {
+  background: #f0f1e8 !important;
+}
+
+/* Weekdays */
+:host ::ng-deep .p-datepicker-weekday {
+  color: #8e9162 !important;
+  font-weight: 600;
+}
+
+/* Calendar Days */
+:host ::ng-deep .p-datepicker-day-cell {
+  background: #ffffff !important;
+}
+
+:host ::ng-deep .p-datepicker-day {
+  color: #59634d !important;
+  border-radius: 50% !important;
+  transition: all 0.2s ease;
+}
+
+:host ::ng-deep .p-datepicker-day:hover {
+  background: #f0f1e8 !important;
+  color: #3f4935 !important;
+}
+
+/* Selected Day */
+:host ::ng-deep .p-datepicker-day-selected {
+  background: #6a795d !important;
+  color: #ffffff !important;
+}
+
+:host ::ng-deep .p-datepicker-day-selected:hover {
+  background: #3f4935 !important;
+  color: #ffffff !important;
+}
+
+/* Today's Date */
+:host ::ng-deep .p-datepicker-day-today > span {
+  border: 1px solid #6a795d !important;
+}
+
+/* Other Month Days */
+:host ::ng-deep .p-datepicker-other-month .p-datepicker-day {
+  color: #c4c5b5 !important;
+}
+
+/* Disabled Dates */
+:host ::ng-deep .p-datepicker-day-disabled {
+  color: #c8c8c0 !important;
+  opacity: 0.5;
+}
+
+/* Calendar Footer */
+:host ::ng-deep .p-datepicker-buttonbar {
+  background: #ffffff !important;
+  border-top: 1px solid #f0efdf !important;
+}
+
+/* Prevent Dark Color Scheme */
+:host ::ng-deep .p-datepicker-panel * {
+  color-scheme: light;
+}

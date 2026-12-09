@@ -1,0 +1,21 @@
+<div class="inline-flex items-center gap-1 rounded-xl border border-olive/15 bg-background p-1">
+  <button
+    [class.bg-primary]="this.translateService.getCurrentLang() === 'en'"
+    [class.text-white]="this.translateService.getCurrentLang() === 'en'"
+    (click)="changeLangOption('en')"
+    type="button"
+    class="rounded-lg px-4 py-2 text-sm font-semibold text-text-muted"
+  >
+    English
+  </button>
+
+  <button
+    [class.bg-primary]="this.translateService.getCurrentLang() === 'ar'"
+    [class.text-white]="this.translateService.getCurrentLang() === 'ar'"
+    (click)="changeLangOption('ar')"
+    type="button"
+    class="rounded-lg px-4 py-2 text-sm font-semibold text-text-muted"
+  >
+    العربية
+  </button>
+</div>

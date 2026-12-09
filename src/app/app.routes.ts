@@ -1,4 +1,3 @@
-import { ForgetPasswordComponent } from './features/forget-password/forget-password.component';
 import { Routes } from '@angular/router';
 import { AuthLayoutComponent } from './layouts/auth-layout/auth-layout.component';
 import { MainLayoutComponent } from './layouts/main-layout/main-layout.component';
@@ -22,7 +21,6 @@ export const routes: Routes = [
     children: [
       { path: 'login', component: LoginComponent },
       { path: 'register', component: RegisterComponent },
-      { path: 'forgetpassword', component: ForgetPasswordComponent },
     ],
   },
   {

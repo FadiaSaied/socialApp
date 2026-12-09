@@ -2,11 +2,11 @@ import { Component, inject, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/services/auth.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { DatePickerModule } from 'primeng/datepicker';
 
 @Component({
   selector: 'app-register',
-  imports: [RouterLink, ReactiveFormsModule, TranslatePipe],
+  imports: [RouterLink, ReactiveFormsModule, DatePickerModule],
   templateUrl: './register.component.html',
   styleUrl: './register.component.css',
 })
@@ -16,6 +16,7 @@ export class RegisterComponent {
   private readonly formBuilder = inject(FormBuilder);
 
   isLoading = signal(false);
+  maxDate = new Date();
   registerForm = this.formBuilder.group(
     {
       name: ['', [Validators.required, Validators.minLength(3)]],
@@ -23,6 +24,7 @@ export class RegisterComponent {
       email: ['', [Validators.required, Validators.email]],
       gender: ['', Validators.required],
       dateOfBirth: ['', Validators.required],
+
       password: [
         '',
         [
@@ -40,6 +42,8 @@ export class RegisterComponent {
       this.isLoading.set(true);
       this.authService.signUp(this.registerForm.value).subscribe({
         next: (res) => {
+          console.log(res);
+
           if (res.success) {
             this.router.navigate(['/login']);
           }

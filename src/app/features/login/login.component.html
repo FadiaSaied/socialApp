@@ -9,24 +9,18 @@
     <div
       class="flex flex-col justify-center border-b border-white/40 bg-secondary/20 p-6 backdrop-blur-xl md:border-b-0 md:border-r lg:p-10"
     >
-      <h1 class="mb-4 text-3xl font-bold text-[#3f4935] lg:text-4xl">
-        {{ 'auth.WELCOME_BACK' | translate }}
-      </h1>
+      <h1 class="mb-4 text-3xl font-bold text-[#3f4935] lg:text-4xl">Welcome back!</h1>
 
       <p class="max-w-sm text-sm leading-7 text-[#59634d] lg:text-base">
-        {{ 'auth.WELCOME_DESCRIPTION' | translate }}
+        Your people, your moments, your world. We're glad to have you back!
       </p>
     </div>
 
     <!-- Login Section -->
     <div class="flex flex-col justify-center bg-white/20 p-6 backdrop-blur-xl sm:p-8 lg:p-12">
-      <h2 class="mb-2 text-3xl font-bold text-[#3f4935]">
-        {{ 'auth.LOGIN' | translate }}
-      </h2>
+      <h2 class="mb-2 text-3xl font-bold text-[#3f4935]">Login</h2>
 
-      <p class="mb-8 text-sm text-[#6a795d]">
-        {{ 'auth.LOGIN_DESCRIPTION' | translate }}
-      </p>
+      <p class="mb-8 text-sm text-[#6a795d]">Welcome back! Please enter your details.</p>
 
       <form [formGroup]="loginForm" (ngSubmit)="sendLoginData()">
         <!-- Email -->
@@ -43,7 +37,7 @@
             for="loginEmail"
             class="pointer-events-none absolute top-3 -z-10 origin-left -translate-y-6 scale-75 transform text-sm text-[#6a795d] duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:-translate-y-6 peer-focus:scale-75"
           >
-            {{ 'auth.EMAIL_ADDRESS' | translate }}
+            Email address
           </label>
         </div>
 
@@ -54,12 +48,12 @@
             @if (loginForm.get('email')?.hasError('required')) {
               <li class="flex items-start gap-2">
                 <i class="fa-solid fa-circle-exclamation mt-1 text-xs"></i>
-                <span>{{ 'auth.EMAIL_REQUIRED' | translate }}</span>
+                <span>Please enter your email address.</span>
               </li>
             } @else if (loginForm.get('email')?.hasError('email')) {
               <li class="flex items-start gap-2">
                 <i class="fa-solid fa-circle-exclamation mt-1 text-xs"></i>
-                <span>{{ 'auth.EMAIL_INVALID' | translate }}</span>
+                <span>Please enter a valid email address.</span>
               </li>
             }
           </ul>
@@ -79,7 +73,7 @@
             for="loginPassword"
             class="pointer-events-none absolute top-3 -z-10 origin-left -translate-y-6 scale-75 transform text-sm text-[#6a795d] duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:-translate-y-6 peer-focus:scale-75"
           >
-            {{ 'auth.PASSWORD' | translate }}
+            Password
           </label>
         </div>
 
@@ -90,12 +84,15 @@
             @if (loginForm.get('password')?.hasError('required')) {
               <li class="flex items-start gap-2">
                 <i class="fa-solid fa-circle-exclamation mt-1 text-xs"></i>
-                <span>{{ 'auth.PASSWORD_REQUIRED' | translate }}</span>
+                <span>Please enter your password.</span>
               </li>
             } @else if (loginForm.get('password')?.hasError('pattern')) {
               <li class="flex items-start gap-2">
                 <i class="fa-solid fa-circle-exclamation mt-1 text-xs"></i>
-                <span>{{ 'auth.PASSWORD_PATTERN' | translate }}</span>
+                <span
+                  >Password must be at least 8 characters and include uppercase, lowercase, a
+                  number, and a special character.</span
+                >
               </li>
             }
           </ul>
@@ -107,7 +104,7 @@
             routerLink="/forgetpassword"
             class="text-sm font-medium text-[#3F665D] transition-colors duration-200 hover:text-[#6A795D] hover:underline"
           >
-            {{ 'auth.FORGOT_PASSWORD' | translate }}
+            Forgot password?
           </a>
         </div>
 
@@ -117,7 +114,7 @@
           type="submit"
           class="disabled:bg-gray-500 w-full cursor-pointer rounded-xl bg-[#6A795D] px-5 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#6A795D]/20 transition-all duration-300 hover:bg-[#3F4935] hover:shadow-xl hover:shadow-[#6A795D]/30 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8E9162] focus-visible:ring-offset-2"
         >
-          {{ 'auth.LOGIN' | translate }}
+          Login
 
           @if (isLoading()) {
             <i class="fas fa-spinner"></i>
@@ -127,15 +124,13 @@
 
       <!-- Sign Up Link -->
       <div class="mt-6 flex flex-wrap items-center justify-center gap-1.5 text-sm">
-        <p class="text-[#6A795D]">
-          {{ 'auth.SIGN_UP_QUESTION' | translate }}
-        </p>
+        <p class="text-[#6A795D]">Don't have an account?</p>
 
         <a
           routerLink="/register"
           class="font-semibold text-[#3F665D] underline-offset-4 transition-colors duration-200 hover:text-[#6A795D] hover:underline focus-visible:outline-none focus-visible:underline"
         >
-          {{ 'auth.SIGN_UP_HERE' | translate }}
+          Sign up here
         </a>
       </div>
     </div>

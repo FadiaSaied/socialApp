@@ -6,7 +6,7 @@ import { DatePipe, formatDate } from '@angular/common';
 
 @Component({
   selector: 'app-comments',
-  imports: [ReactiveFormsModule, DatePipe, CommentsComponent],
+  imports: [ReactiveFormsModule, DatePipe],
   templateUrl: './comments.component.html',
   styleUrl: './comments.component.css',
 })
@@ -133,8 +133,6 @@ export class CommentsComponent implements OnInit {
 
     if (this.editFileImg()) {
       formData.append('image', this.editFileImg()!);
-    } else {
-      formData.append('image', '');
     }
 
     this.commentsService.updateComment(this.postId(), this.editcomment()._id, formData).subscribe({

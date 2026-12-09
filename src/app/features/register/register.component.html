@@ -1,5 +1,4 @@
 <section class="relative isolate min-h-screen overflow-hidden bg-background p-3">
-  <!-- Main Container -->
   <div
     class="container grid min-h-[calc(100dvh-24px)] overflow-hidden rounded-3xl border border-white/50 bg-white/10 shadow-2xl shadow-[#6a795d]/10 backdrop-blur-sm md:grid-cols-2"
   >
@@ -7,20 +6,16 @@
     <div
       class="flex flex-col justify-center border-b border-white/40 bg-secondary/20 p-6 backdrop-blur-xl md:border-b-0 md:border-r lg:p-8"
     >
-      <h1 class="mb-4 text-3xl font-bold text-[#3f4935] lg:text-4xl">
-        {{ 'register.GET_STARTED' | translate }}
-      </h1>
+      <h1 class="mb-4 text-3xl font-bold text-[#3f4935] lg:text-4xl">Let's get started!</h1>
 
       <p class="max-w-sm text-sm leading-7 text-[#59634d] lg:text-base">
-        {{ 'register.REGISTER_DESCRIPTION' | translate }}
+        Your people, your moments, your world. Let's get connected!
       </p>
     </div>
 
     <!-- Sign Up Section -->
     <div class="flex flex-col justify-center bg-white/20 p-5 backdrop-blur-xl sm:p-6 lg:p-8">
-      <h2 class="mb-5 text-2xl font-bold text-[#3f4935]">
-        {{ 'register.SIGN_UP' | translate }}
-      </h2>
+      <h2 class="mb-5 text-2xl font-bold text-[#3f4935]">Sign Up</h2>
 
       <form [formGroup]="registerForm" (ngSubmit)="sendRegisterData()">
         <!-- Full Name -->
@@ -37,7 +32,7 @@
             for="fullName"
             class="pointer-events-none absolute top-2.5 -z-10 origin-left -translate-y-5 scale-75 transform text-sm text-[#6a795d] duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:-translate-y-5 peer-focus:scale-75"
           >
-            {{ 'register.FULL_NAME' | translate }}
+            Full name
           </label>
         </div>
 
@@ -48,12 +43,12 @@
             @if (registerForm.get('name')?.hasError('required')) {
               <li class="flex items-start gap-2">
                 <i class="fa-solid fa-circle-exclamation mt-1 text-xs"></i>
-                <span>{{ 'register.NAME_REQUIRED' | translate }}</span>
+                <span>Please enter your full name.</span>
               </li>
             } @else if (registerForm.get('name')?.hasError('minlength')) {
               <li class="flex items-start gap-2">
                 <i class="fa-solid fa-circle-exclamation mt-1 text-xs"></i>
-                <span>{{ 'register.NAME_MINLENGTH' | translate }}</span>
+                <span>Name must be at least 3 characters long.</span>
               </li>
             }
           </ul>
@@ -73,7 +68,7 @@
             for="userName"
             class="pointer-events-none absolute top-2.5 -z-10 origin-left -translate-y-5 scale-75 transform text-sm text-[#6a795d] duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:-translate-y-5 peer-focus:scale-75"
           >
-            {{ 'register.USERNAME' | translate }}
+            User name
           </label>
         </div>
 
@@ -92,7 +87,7 @@
             for="mail"
             class="pointer-events-none absolute top-2.5 -z-10 origin-left -translate-y-5 scale-75 transform text-sm text-[#6a795d] duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:-translate-y-5 peer-focus:scale-75"
           >
-            {{ 'register.EMAIL_ADDRESS' | translate }}
+            Email address
           </label>
         </div>
 
@@ -103,12 +98,12 @@
             @if (registerForm.get('email')?.hasError('required')) {
               <li class="flex items-start gap-2">
                 <i class="fa-solid fa-circle-exclamation mt-1 text-xs"></i>
-                <span>{{ 'register.EMAIL_REQUIRED' | translate }}</span>
+                <span>Please enter your email address.</span>
               </li>
             } @else if (registerForm.get('email')?.hasError('email')) {
               <li class="flex items-start gap-2">
                 <i class="fa-solid fa-circle-exclamation mt-1 text-xs"></i>
-                <span>{{ 'register.EMAIL_INVALID' | translate }}</span>
+                <span>Please enter a valid email address.</span>
               </li>
             }
           </ul>
@@ -121,12 +116,9 @@
             id="gender"
             class="block w-full appearance-none border-0 border-b-2 border-[#8e9162]/40 bg-transparent px-0 py-2.5 text-sm text-[#3f4935] focus:border-[#6a795d] focus:outline-none focus:ring-0"
           >
-            <option value="" disabled selected hidden>
-              {{ 'register.SELECT_GENDER' | translate }}
-            </option>
-
-            <option value="male">{{ 'register.MALE' | translate }}</option>
-            <option value="female">{{ 'register.FEMALE' | translate }}</option>
+            <option value="" disabled selected hidden>Select gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
           </select>
         </div>
 
@@ -136,18 +128,27 @@
           >
             <li class="flex items-start gap-2">
               <i class="fa-solid fa-circle-exclamation mt-1 text-xs"></i>
-              <span>{{ 'register.GENDER_REQUIRED' | translate }}</span>
+              <span>Please select your gender.</span>
             </li>
           </ul>
         }
 
         <!-- Date of Birth -->
         <div class="relative z-0 mb-3 w-full">
-          <input
+          <label for="dateOfBirth" class="mb-2 block text-sm font-medium text-[#6a795d]">
+            Date of Birth
+          </label>
+
+          <p-datepicker
             formControlName="dateOfBirth"
-            type="date"
-            id="date"
-            class="block w-full appearance-none border-0 border-b-2 border-[#8e9162]/40 bg-transparent px-0 py-2.5 text-sm text-[#3f4935] focus:border-[#6a795d] focus:outline-none focus:ring-0"
+            inputId="dateOfBirth"
+            placeholder="Select your date of birth"
+            dateFormat="dd/mm/yy"
+            [showIcon]="true"
+            iconDisplay="input"
+            [maxDate]="maxDate"
+            [readonlyInput]="true"
+            [fluid]="true"
           />
         </div>
 
@@ -157,7 +158,7 @@
           >
             <li class="flex items-start gap-2">
               <i class="fa-solid fa-circle-exclamation mt-1 text-xs"></i>
-              <span>{{ 'register.DATE_REQUIRED' | translate }}</span>
+              <span>Please select your date of birth.</span>
             </li>
           </ul>
         }
@@ -176,7 +177,7 @@
             for="password"
             class="pointer-events-none absolute top-2.5 -z-10 origin-left -translate-y-5 scale-75 transform text-sm text-[#6a795d] duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:-translate-y-5 peer-focus:scale-75"
           >
-            {{ 'register.PASSWORD' | translate }}
+            Password
           </label>
         </div>
 
@@ -187,14 +188,17 @@
             @if (registerForm.get('password')?.hasError('required')) {
               <li class="flex items-start gap-2">
                 <i class="fa-solid fa-circle-exclamation mt-1 text-xs"></i>
-                <span>{{ 'register.PASSWORD_REQUIRED' | translate }}</span>
+                <span>Please enter your password.</span>
               </li>
             }
 
             @if (registerForm.get('password')?.hasError('pattern')) {
               <li class="flex items-start gap-2">
                 <i class="fa-solid fa-circle-exclamation mt-1 text-xs"></i>
-                <span>{{ 'register.PASSWORD_PATTERN' | translate }}</span>
+                <span
+                  >Password must be at least 8 characters and include uppercase, lowercase, a
+                  number, and a special character.</span
+                >
               </li>
             }
           </ul>
@@ -214,7 +218,7 @@
             for="repassword"
             class="pointer-events-none absolute top-2.5 -z-10 origin-left -translate-y-5 scale-75 transform text-sm text-[#6a795d] duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:-translate-y-5 peer-focus:scale-75"
           >
-            {{ 'register.CONFIRM_PASSWORD' | translate }}
+            Confirm password
           </label>
         </div>
 
@@ -224,7 +228,7 @@
           >
             <li class="flex items-start gap-2">
               <i class="fa-solid fa-circle-exclamation mt-1 text-xs"></i>
-              <span>{{ 'register.CONFIRM_PASSWORD_REQUIRED' | translate }}</span>
+              <span>Please confirm your password.</span>
             </li>
           </ul>
         }
@@ -235,7 +239,7 @@
           >
             <li class="flex items-start gap-2">
               <i class="fa-solid fa-circle-exclamation mt-1 text-xs"></i>
-              <span>{{ 'register.PASSWORD_MISMATCH' | translate }}</span>
+              <span>Passwords do not match.</span>
             </li>
           </ul>
         }
@@ -246,7 +250,7 @@
           type="submit"
           class="disabled:bg-gray-500 w-full cursor-pointer rounded-xl bg-[#6A795D] px-5 py-3 text-base font-semibold text-white shadow-lg shadow-[#6A795D]/20 transition-all duration-300 hover:bg-[#3F4935] hover:shadow-xl hover:shadow-[#6A795D]/30 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8E9162] focus-visible:ring-offset-2"
         >
-          {{ 'register.CREATE_ACCOUNT' | translate }}
+          Create your account
 
           @if (isLoading()) {
             <i class="fas fa-spinner"></i>
@@ -256,15 +260,13 @@
 
       <!-- Sign In Link -->
       <div class="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-sm">
-        <p class="text-[#6A795D]">
-          {{ 'register.ALREADY_MEMBER' | translate }}
-        </p>
+        <p class="text-[#6A795D]">Already a member?</p>
 
         <a
           routerLink="/login"
           class="font-semibold text-[#3F665D] underline-offset-4 transition-colors duration-200 hover:text-[#6A795D] hover:underline focus-visible:outline-none focus-visible:underline"
         >
-          {{ 'register.SIGN_IN_HERE' | translate }}
+          Sign in here
         </a>
       </div>
     </div>
