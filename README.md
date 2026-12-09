@@ -1,56 +1,59 @@
-# SocialApp | Social Media Application
+# Social Media Web Application 💬
 
-A responsive social media web application built with Angular and TypeScript, providing an interactive platform for users to connect, share posts, manage comments, and explore their followers.
+A responsive Social Media Web Application built with **Angular 21, TypeScript, and Tailwind CSS**, allowing users to interact with posts, manage their profiles, and engage with other users through a dynamic social platform.
 
-## Live Demo
+## 🚀 Live Demo
 
 https://socialapp-six-tau.vercel.app
 
-## Features
+## 📌 Features
 
-### Authentication
-- User Registration with form validation
-- User Login with form validation
+### 🔐 Authentication
+- User Registration and Login
 - Change Password
-- Logout
+- Form validation for authentication forms
+- User session management
+- Logout functionality
 
-### Timeline & Posts
+### 📰 News Feed
 - Display posts in the timeline
 - Create new posts
 - Edit existing posts
 - Delete posts
+- Display post comments
+- Add, edit, and delete comments
 
-### Comments
-- Add comments to posts
-- Edit existing comments
-- Delete comments
+### 👤 Profile
+- View user profiles
+- Update profile picture
 
-### User Profile
-- Display user information
-- Upload and update profile picture
+### 📱 Responsive Design
+- Responsive layouts for desktop, tablet, and mobile devices
+- User-friendly interface with consistent styling
 
-### Followers
-- Display followers list
-- Search followers by name
+## ⚙️ Angular Features & Architecture
 
-## Technologies Used
+- Used TypeScript Interfaces to define data models and ensure type safety across the application.
+- Implemented HTTP Interceptors for:
+  - Global error handling.
+  - Loading state management.
+  - Automatically attaching authentication tokens to HTTP request headers.
+- Implemented Route Guards to protect restricted routes based on authentication status.
+- Used Angular Services to organize application logic and handle API communication.
+- Integrated REST APIs to manage posts, comments, user profiles, and application data.
+
+## 🛠️ Technologies Used
 
 - Angular 21
 - TypeScript
 - Tailwind CSS
-- Flowbite
-- Font Awesome
-- Angular Router
+- HTML5
+- RxJS
 - REST API Integration
+- Angular Routing
+- Reactive Forms & Form Validation
 
-## Getting Started
-
-### Prerequisites
-- Node.js
-- npm
-- Angular CLI
-
-### Installation
+## ⚙️ Installation & Setup
 
 1. Clone the repository:
 
@@ -76,12 +79,8 @@ https://socialapp-six-tau.vercel.app
    ng serve
    ```
 
-5. Open your browser and navigate to:
+5. Open `http://localhost:4200` in your browser.
 
-   ```text
-   http://localhost:4200
-   ```
+---
 
-## Project Goal
-
-This project was developed as part of my Front-End Development learning journey to strengthen my skills in Angular, TypeScript, component-based architecture, routing, form validation, API integration, and CRUD operations while building a responsive and interactive social media application.
+*Built with Angular, TypeScript, and Tailwind CSS as part of my Front-End Development learning journey.*
