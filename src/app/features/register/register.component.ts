@@ -42,14 +42,11 @@ export class RegisterComponent {
       this.isLoading.set(true);
       this.authService.signUp(this.registerForm.value).subscribe({
         next: (res) => {
-          console.log(res);
-
           if (res.success) {
             this.router.navigate(['/login']);
           }
         },
         error: (err) => {
-          console.log(err);
           if (err.error.message) {
             this.isLoading.set(false);
           }

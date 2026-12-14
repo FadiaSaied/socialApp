@@ -26,7 +26,6 @@ export class PostDetailsComponent implements OnInit {
   getPost(id: string): void {
     this.postsService.getSinglePost(id).subscribe({
       next: (res) => {
-        console.log(res);
         if (res.success) {
           this.post.set(res.data.post);
         }
@@ -39,9 +38,7 @@ export class PostDetailsComponent implements OnInit {
 
   deleteItem(id: string): void {
     this.postsService.deletePost(id).subscribe({
-      next: (res) => {
-        console.log(res);
-      },
+      next: (res) => {},
       error: (err) => {
         console.log(err);
       },

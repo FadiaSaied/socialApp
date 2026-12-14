@@ -22,7 +22,7 @@
 }
 
 :host ::ng-deep .p-datepicker-input::placeholder {
-  color: #8e9162 !important;
+  color: #6b7661 !important;
 }
 
 /* Calendar Popup */

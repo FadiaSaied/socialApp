@@ -29,8 +29,23 @@
 
 @font-face {
   font-family: 'snPro';
-  src: url(/public/fonts/SN_Pro/SNPro-VariableFont_wght.ttf);
+  src: url(/fonts/SNPro-Regular.ttf);
+  font-weight: 400;
 }
+
+@font-face {
+  font-family: 'snPro';
+  src: url(/fonts/SNPro-Medium.ttf);
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: 'snPro';
+  src: url(/fonts/SNPro-SemiBold.ttf);
+  font-weight: 600;
+}
+
 body {
   font-family: 'snPro';
+  font-weight: 400;
 }

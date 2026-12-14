@@ -114,11 +114,11 @@
           <select
             formControlName="gender"
             id="gender"
-            class="block w-full appearance-none border-0 border-b-2 border-[#8e9162]/40 bg-transparent px-0 py-2.5 text-sm text-[#3f4935] focus:border-[#6a795d] focus:outline-none focus:ring-0"
+            class="block w-full appearance-none border-0 border-b-2 border-[#8e9162]/40 bg-transparent px-0 py-2.5 text-sm text-[#6b7661] focus:border-[#6a795d] focus:outline-none focus:ring-0"
           >
             <option value="" disabled selected hidden>Select gender</option>
-            <option value="male">Male</option>
-            <option value="female">Female</option>
+            <option class="bg-[#f7f6ee] text-[#3f4935]" value="male">Male</option>
+            <option class="bg-[#f7f6ee] text-[#3f4935]" value="female">Female</option>
           </select>
         </div>
 
@@ -135,10 +135,6 @@
 
         <!-- Date of Birth -->
         <div class="relative z-0 mb-3 w-full">
-          <label for="dateOfBirth" class="mb-2 block text-sm font-medium text-[#6a795d]">
-            Date of Birth
-          </label>
-
           <p-datepicker
             formControlName="dateOfBirth"
             inputId="dateOfBirth"
@@ -154,12 +150,10 @@
 
         @if (registerForm.get('dateOfBirth')?.invalid && registerForm.get('dateOfBirth')?.touched) {
           <ul
-            class="mt-2 space-y-1 rounded-xl border border-[#a18470]/25 bg-[#a18470]/10 px-3 py-2 text-sm text-[#8e634d]"
+            class="mt-2 flex items-center gap-2 rounded-xl border border-[#a18470]/25 bg-[#a18470]/10 px-3 py-2 text-sm text-[#8e634d]"
           >
-            <li class="flex items-start gap-2">
-              <i class="fa-solid fa-circle-exclamation mt-1 text-xs"></i>
-              <span>Please select your date of birth.</span>
-            </li>
+            <i class="fa-solid fa-circle-exclamation text-xs"></i>
+            <span>Please select your date of birth.</span>
           </ul>
         }
 
