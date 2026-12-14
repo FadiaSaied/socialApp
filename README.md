@@ -27,6 +27,11 @@ https://socialapp-six-tau.vercel.app
 - View user profiles
 - Update profile picture
 
+### 👥 User Discovery & Following
+- Display the existing followers list
+- Search for followers by name
+
+
 ### 📱 Responsive Design
 - Responsive layouts for desktop, tablet, and mobile devices
 - User-friendly interface with consistent styling
